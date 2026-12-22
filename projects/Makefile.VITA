@@ -32,12 +32,12 @@ LIBS	:=  $(SDL_LIBS) -lScePower_stub
 LDFLAGS := $(LDFLAGS) -Wl,-q -Wl,-z,nocopyreloc
 LIBDIRS	:=	$(DEVKIT)/lib
 LIBDIRS	+=	$(DEVKIT)/arm-vita-eabi/lib
-OUTPUT = ../lgpt-vita
+OUTPUT = ../littlegptracker-vita
 EXTENSION:= vpk
 
 #---------------------------------------------------------------------------------
 %.vpk: %.bin %.sfo
-	$(DEVKIT)/bin/vita-pack-vpk -s ../lgpt-vita.sfo -b $< \
+	$(DEVKIT)/bin/vita-pack-vpk -s ../littlegptracker-vita.sfo -b $< \
 		--add ../resources/VITA/sce_sys=sce_sys \
 		$@
 	@echo built ... $(notdir $@)

@@ -1,6 +1,6 @@
 LittleGPTracker for PS Vita (needs HENkaku/Enso)
 
-1. Copy lgpt-vita.vpk to the Vita and install it with VitaShell.
+1. Copy littlegptracker-vita.vpk to the Vita and install it with VitaShell.
 2. Create ux0:/data/lgpt/ and copy config.xml, custom_font.xml, the samplelib
    folder and any lgpt_* project folders into it. mapping.xml is optional.
    Samples and demo songs: https://github.com/djdiskmachine/lgpt-resources
