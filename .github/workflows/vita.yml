@@ -1,0 +1,29 @@
+name: Vita build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [vita-port]
+
+jobs:
+  vita:
+    runs-on: ubuntu-latest
+    container: vitasdk/vitasdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: apk add make bash python3 py3-pillow
+      - name: Build
+        working-directory: projects
+        run: make PLATFORM=VITA
+      - name: Collect
+        run: |
+          mkdir -p out/lgpt
+          cp projects/lgpt-vita.vpk out/
+          cp projects/resources/VITA/*.xml projects/custom_font.xml out/lgpt/
+          cp projects/resources/VITA/INSTALL_HOW_TO.txt out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lgpt-vita
+          path: out
+          if-no-files-found: error
