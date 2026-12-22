@@ -3,7 +3,7 @@ name: Vita build
 on:
   workflow_dispatch:
   push:
-    branches: [vita-port]
+    branches: [master]
 
 jobs:
   vita:
