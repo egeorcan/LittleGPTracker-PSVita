@@ -16,11 +16,9 @@ This is an unofficial PS Vita port of [Little Piggy Tracker](https://github.com/
 
 Based on version **1.6.0-bacon20**.
 
-> **Status: early test version.** It builds with VitaSDK, and loading, playing, saving and rendering were tested in a PC build with simulated Vita buttons. It still needs testing on real consoles. Back up your songs.
 
 ![The Song screen playing a demo song](docs/images/song-screen.png)
 
-*The Song screen, from the PC test build at the Vita's resolution.*
 
 ## Installation
 
