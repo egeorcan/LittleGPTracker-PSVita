@@ -22,6 +22,22 @@ jobs:
           cp projects/littlegptracker-vita.vpk out/
           cp projects/resources/VITA/*.xml projects/custom_font.xml out/lgpt/
           cp projects/resources/VITA/INSTALL_HOW_TO.txt out/
+      - name: Check package
+        run: |
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile("out/littlegptracker-vita.vpk")
+          assert z.testzip() is None
+          for i in z.infolist():
+              print(i.file_size, i.filename)
+          eboot, sfo = z.read("eboot.bin"), z.read("sce_sys/param.sfo")
+          assert eboot[:4] == b"SCE\0", "eboot.bin is not a Vita executable"
+          assert sfo[:4] == b"\0PSF" and b"LGPT00001" in sfo, "bad param.sfo"
+          for f in ("icon0.png", "livearea/contents/bg.png",
+                    "livearea/contents/startup.png", "livearea/contents/template.xml"):
+              z.getinfo("sce_sys/" + f)
+          print("package OK")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: littlegptracker-vita
