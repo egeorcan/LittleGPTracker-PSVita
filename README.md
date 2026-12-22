@@ -57,6 +57,7 @@ Recommended reading to get you started:
 | GARLICPLUS  | MAYBE         | NO           | YES        | Port by [Simotek](http://simotek.net)|
 | RG35XXPLUS  | MAYBE         | NO           | YES        | Port by [Simotek](http://simotek.net)|
 | MACOS       | YES           | YES          | MAYBE      | Port by [clsource](https://genserver.social/clsource) |
+| VITA        | NO            | NO           | YES        |                                      |
 
 * **MIDI functionality __greatly__ depends on kernel support, please feature request your favourite OS maintainer =)**
 * **Install ffmpeg by following install instructions for your platform [here](https://www.ffmpeg.org/download.html)**
