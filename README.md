@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/piggy-vita.png" width="560" alt="Piggy on the screen of a handheld console">
+<img src="docs/images/piggy-vita.png" width="560" alt="Piggy on the screen of a PS Vita">
 
 # Little Piggy Tracker for PS Vita
 
@@ -135,4 +135,4 @@ This makes `littlegptracker-vita.vpk`. GitHub also builds it on every push to `v
 - [djdiskmachine](https://github.com/djdiskmachine/LittleGPTracker) and contributors maintain the version this port is based on.
 - [isage (Ivan Epifanov)](https://github.com/isage/LittleGPTracker) wrote the first native Vita port, which this one builds on.
 
-Free software under the [GPLv3 License](LICENSE). This project is not affiliated with Sony.
+Free software under the [GPLv3 License](LICENSE). This project is not affiliated with or endorsed by Sony. PS Vita and the Sony logo are trademarks of Sony.
