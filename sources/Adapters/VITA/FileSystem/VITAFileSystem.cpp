@@ -172,7 +172,12 @@ FileType VITAFileSystem::GetFileType(const char *path) {
 }
 
 void VITAFileSystem::Delete(const char *path) {
-	sceIoRemove(path);
+	// sceIoRemove only handles files, folders need sceIoRmdir
+	if (GetFileType(path)==FT_DIR) {
+		sceIoRmdir(path);
+	} else {
+		sceIoRemove(path);
+	}
 }
 
 Result VITAFileSystem::MakeDir(const char *path) {
