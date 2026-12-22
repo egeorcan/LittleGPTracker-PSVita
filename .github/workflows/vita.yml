@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install build tools
-        run: apk add make bash python3 py3-pillow
+        run: apt-get update && apt-get install -y make python3 python3-pil
       - name: Build
         working-directory: projects
         run: make PLATFORM=VITA
