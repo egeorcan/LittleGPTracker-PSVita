@@ -13,6 +13,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install build tools
         run: apt-get update && apt-get install -y make python3 python3-pil
+      # The SDK image ships SDL2 built on vitaGL. This app draws through an SDL
+      # window surface, so it needs the plain SDL2 (gxm) package instead.
+      - name: Use plain SDL2
+        run: |
+          export PATH="$VITASDK/bin:$PATH"
+          if vdpm pacman -- -Q sdl2_vitagl; then
+            vdpm pacman -- -Rdd --noconfirm sdl2_vitagl
+          fi
+          vdpm install sdl2
+          vdpm pacman -- -Q sdl2
+          LIBS=$("$VITASDK/arm-vita-eabi/bin/sdl2-config" --libs)
+          echo "$LIBS"
+          case "$LIBS" in *vitaGL*) echo "SDL2 still uses vitaGL"; exit 1;; esac
       - name: Build
         working-directory: projects
         run: make PLATFORM=VITA
@@ -24,6 +37,9 @@ jobs:
           cp projects/resources/VITA/INSTALL_HOW_TO.txt out/
       - name: Check package
         run: |
+          if grep -aqi "vitagl" projects/littlegptracker-vita.elf; then
+            echo "vitaGL got linked in"; exit 1
+          fi
           python3 - <<'PY'
           import zipfile
           z = zipfile.ZipFile("out/littlegptracker-vita.vpk")
