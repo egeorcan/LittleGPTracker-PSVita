@@ -21,7 +21,7 @@ jobs:
           if vdpm pacman -- -Q sdl2_vitagl; then
             vdpm pacman -- -Rdd --noconfirm sdl2_vitagl
           fi
-          vdpm install sdl2
+          vdpm pacman -- -S --noconfirm sdl2
           vdpm pacman -- -Q sdl2
           LIBS=$("$VITASDK/arm-vita-eabi/bin/sdl2-config" --libs)
           echo "$LIBS"
